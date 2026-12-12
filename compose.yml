@@ -1,0 +1,10 @@
+services:
+  turnero:
+    build: .
+    image: turnero
+    network_mode: host
+    environment:
+      OLLAMA_URL: http://127.0.0.1:8005
+      TURNERO_ADDR: 0.0.0.0:8007
+    init: true
+    restart: unless-stopped
