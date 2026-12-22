@@ -40,6 +40,20 @@ impl Source for [(&str, &str)] {
     }
 }
 
+pub fn entero(
+    source: &(impl Source + ?Sized),
+    name: &'static str,
+    default: u64,
+) -> Result<u64, ConfigError> {
+    match source.get(name) {
+        Some(value) => value
+            .trim()
+            .parse::<u64>()
+            .map_err(|_| ConfigError::NotANumber(name)),
+        None => Ok(default),
+    }
+}
+
 pub fn seconds(
     source: &(impl Source + ?Sized),
     name: &'static str,

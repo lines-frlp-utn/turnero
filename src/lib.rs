@@ -1,5 +1,7 @@
 pub mod config;
+pub mod cupo;
 pub mod turno;
+pub mod vram;
 
 pub fn init_logging() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
