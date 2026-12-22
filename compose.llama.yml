@@ -19,3 +19,5 @@ services:
     gpus: all
     init: true
     restart: unless-stopped
+    healthcheck:
+      disable: true
