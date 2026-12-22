@@ -6,6 +6,9 @@ Este repo reparte una GPU entre el chat de Ollama y Whisper. Un modelo a la vez.
 
 - `src/turno.rs` es la máquina de estados. No habla por la red y tiene los tests.
 - `src/main.rs` escucha en `TURNERO_ADDR` (por defecto `0.0.0.0:8007`), reenvía el chat a `OLLAMA_URL` y entrega turnos en `POST /turno`.
+- `POST /local/v1/chat/completions` es el chat del GGUF. Usa `Gpu::Local`, no `Gpu::Llm`. No pide turno de Whisper.
+- `src/cupo.rs` recorta los tokens del pedido. `src/vram.rs` lee la salida de `nvidia-smi`.
+- llama-server va en `compose.llama.yml`, no en el compose del turnero.
 
 ## Verificación
 

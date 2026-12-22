@@ -1,0 +1,21 @@
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:6d5152a83933fc808dc5e89f34839ad3fb3da41372d764382dafd2cb2e23565f
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8096"
+      - --models-preset
+      - /etc/llama/qwen4.ini
+      - --models-max
+      - "1"
+      - --offline
+    ports:
+      - "127.0.0.1:8096:8096"
+    volumes:
+      - /home/linesserver/modelos/qwen4:/models:ro
+      - ./llama/qwen4.ini:/etc/llama/qwen4.ini:ro
+    gpus: all
+    init: true
+    restart: unless-stopped
